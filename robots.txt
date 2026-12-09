@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nourgad.github.io/sitemap.xml
