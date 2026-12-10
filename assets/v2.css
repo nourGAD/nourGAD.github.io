@@ -245,3 +245,14 @@ nav .navlinks .ext{color:#a8dfff}
 @media(max-width:600px){.v21-home h1{font-size:clamp(2.3rem,10.6vw,3.5rem)}.v22-kicker{font-size:.64rem;letter-spacing:.08em}.v22-main-cta .btn{padding:10px 12px;font-size:.85rem}.v22-visual-top{font-size:.59rem;letter-spacing:.07em}.v22-loop-controls button{padding:11px 9px;min-height:108px}.v22-loop-detail,.v22-community{align-items:flex-start;flex-direction:column}.v22-loop-link{max-width:100%;white-space:normal}.v22-network{max-width:330px}}
 @media(prefers-reduced-motion:reduce){.v22-progress{display:none}.v22-enter{animation:none}.v22-portrait,.v22-wires,.v22-ring,.v22-live-dot,.v22-packets{animation:none!important}}
 @media(min-width:1171px) and (max-width:1320px){nav .navlinks{gap:8px}nav .navlinks a{font-size:.78rem}nav .wrap{gap:10px}}
+
+/* v3 motion */
+.v3-pre{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.25,1),transform .7s cubic-bezier(.2,.7,.25,1)}
+.v3-pre.v3-in{opacity:1;transform:none}
+.tool,.rec-card,.comp-card,.contact-card,#products article{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.tool:hover,.rec-card:hover,#products article:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(15,26,56,.12)}
+.v22-portrait img{animation:v3-float 6s ease-in-out infinite}
+@keyframes v3-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#products article img{transition:transform .5s ease}
+#products article:hover img:not(.v21-product-icon){transform:scale(1.03)}
+@media (prefers-reduced-motion: reduce){.v3-pre{opacity:1;transform:none;transition:none}.v22-portrait img{animation:none}.tool:hover,.rec-card:hover,#products article:hover{transform:none}}

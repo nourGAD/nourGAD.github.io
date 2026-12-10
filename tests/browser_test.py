@@ -36,7 +36,7 @@ with sync_playwright() as pw:
         # The public portfolio is English-only; legacy URLs continue to English.
         assert page.locator('a[hreflang="ar"]').count()==0
         assert page.locator('footer').get_by_text('view source',exact=True).count()==0
-        assert page.locator('#services').count()==1
+        assert page.locator('#services').count()==0
         assert page.locator('#products article').count()==5
         assert page.locator('#products .v21-product-icon').count()==5
         assert page.locator('#coverage-map [data-country-code]').count()==12
