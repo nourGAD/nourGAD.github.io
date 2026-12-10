@@ -70,3 +70,26 @@ app screenshots/recordings, decide on an approved backend if generative AI,
 server-delivered contact or aggregate analytics are required, and complete any
 additional full-text Arabic localization. No production deploy or merge is
 part of this upgrade.
+
+
+
+## V2.1 (review branch, English only)
+
+- Executive homepage redesign, existing portrait (no synthetic face), accessible
+  dark/light themes, compact delivery metrics, balanced 3+2 app cards, and a
+  schematic geographic coverage map with 12 keyboard-operable country selectors.
+- English is the only active portfolio language. Previous Arabic URLs are
+  retained as noindex English landing aliases with a continuation link; app
+  support for other languages remains documented. The footer source-code link
+  was removed as requested; professional GitHub and project links remain.
+- Samar Pharmacy includes customer web application and admin feature descriptions,
+  original app icon and cropped customer-facing screenshots sourced from the
+  existing portfolio marketing assets. No login or customer order data is exposed.
+- Qetaatak uses genuine store images; CV Match shows sample output templates
+  (not screen captures); Sahtein and PDF Toolkit use their original app icons.
+  No fabricated app screenshots. Play links derive from known package identifiers;
+  closed-testing access and public store listing availability are not guaranteed.
+- Services are a separate section, with direct public email and phone contact.
+  Certification links go to official issuer resources; not individual verification.
+- CI tests local pages and links, tests interactions at 375/768/1440px and reports
+  public link HTTP statuses. No automatic production deployment was added.

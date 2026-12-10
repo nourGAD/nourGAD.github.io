@@ -25,8 +25,23 @@ with sync_playwright() as pw:
         page.reload()
         assert page.locator('html').get_attribute('data-theme')=='dark'
         page.locator('[data-theme-toggle]').click()
+        # The public portfolio is English-only; legacy URLs continue to English.
+        assert page.locator('a[hreflang="ar"]').count()==0
+        assert page.locator('footer').get_by_text('view source',exact=True).count()==0
+        assert page.locator('#services').count()==1
+        assert page.locator('#products article').count()==5
+        assert page.locator('#products .v21-product-icon').count()==5
+        assert page.locator('#coverage-map [data-country-code]').count()==12
+        page.locator('[data-country-code="SA"]').click()
+        assert page.locator('[data-map-code="SA"]').evaluate("el => el.classList.contains('active')")
+        assert 'Saudi Arabia' in page.locator('[data-map-result]').inner_text()
         page.goto(BASE+'/ar.html')
-        assert page.locator('html').get_attribute('dir')=='rtl'
+        assert page.locator('html').get_attribute('lang')=='en'
+        assert page.get_by_role('link',name='Open the current English page').get_attribute('href')=='index.html'
+        page.goto(BASE+'/app-pharmacy.html')
+        assert 'Samar Pharmacy' in page.locator('h1').inner_text()
+        assert page.locator('.v2-gallery img').count()==2
+        assert page.get_by_role('link',name='Open pharmacy web app').count()==1
         page.goto(BASE+'/app-qetaatak.html')
         page.locator('[data-next]').click()
         assert page.locator('[data-demo-status]').inner_text()=='2 / 4'
@@ -36,4 +51,5 @@ with sync_playwright() as pw:
         assert not errors,errors
         page.close()
     browser.close()
-print('PASS: 375/768/1440px pages, themes, navigation, RTL, app walkthrough and architecture controls.')
+print('PASS: 375/768/1440px pages, themes, navigation, English-only routing, services, country map, app gallery, app walkthrough and architecture controls.')
+

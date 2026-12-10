@@ -31,3 +31,20 @@
   if(analytics){const output=document.querySelector('#analytics-status');const show=()=>{try{if(sessionStorage.getItem('ng-analytics')==='yes'){const count=Number(sessionStorage.getItem('ng-views')||0)+1;sessionStorage.setItem('ng-views',String(count));analytics.checked=true;output.textContent=t('Page views in this tab: ','مشاهدات الصفحات في هذه الجلسة: ')+count}else output.textContent=t('Local analytics disabled.','الإحصاءات المحلية معطلة.')}catch{output.textContent=t('Session storage is unavailable.','التخزين المؤقت غير متاح.')}};analytics.addEventListener('change',()=>{try{if(analytics.checked){sessionStorage.setItem('ng-analytics','yes');show()}else{sessionStorage.removeItem('ng-analytics');sessionStorage.removeItem('ng-views');show()}}catch{analytics.checked=false}});show()}
   else {try{if(sessionStorage.getItem('ng-analytics')==='yes')sessionStorage.setItem('ng-views',String(Number(sessionStorage.getItem('ng-views')||0)+1))}catch{}}
 })();
+
+
+(() => {
+  const map=document.querySelector('[data-v21-map]');
+  if(!map)return;
+  const buttons=[...map.querySelectorAll('[data-country-code]')];
+  const markers=[...map.querySelectorAll('[data-map-code]')];
+  const result=map.querySelector('[data-map-result]');
+  function select(button){
+    const code=button.dataset.countryCode;
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    markers.forEach(m=>m.classList.toggle('active',m.dataset.mapCode===code));
+    result.textContent=button.textContent.trim()+' — part of Nour’s regional on-site and remote field delivery footprint.';
+  }
+  buttons.forEach(b=>b.addEventListener('click',()=>select(b)));
+  select(buttons[0]);
+})();
