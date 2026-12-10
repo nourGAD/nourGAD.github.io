@@ -48,3 +48,37 @@
   buttons.forEach(b=>b.addEventListener('click',()=>select(b)));
   select(buttons[0]);
 })();
+
+// Field-to-future: intentional interaction and optional motion, no external dependencies.
+(() => {
+  const loop=document.querySelector('[data-field-loop]');
+  if(!loop)return;
+  const stages=[
+    ['01 / OBSERVE','Start with the reality on site.','Real installation, integration and commissioning work reveals where teams lose time, face ambiguity or repeat mistakes. That is where useful innovation begins.','#experience','Explore field experience'],
+    ['02 / BUILD','Turn repeated work into reliable tools.','MOP generation, RBS scripts, dashboards and AI-assisted photo QA are examples of moving from manual friction to repeatable, practical engineering solutions.','#tools','Explore automation tools'],
+    ['03 / ENABLE','Make expertise transferable.','Technical mentoring, training and certification give engineers the confidence to apply knowledge, improve quality and deliver more consistently.','#impact','Explore delivery impact'],
+    ['04 / SHARE','Create a culture of shared knowledge.','Field Fix Book is one example of making lessons accessible beyond the individual engineer. The goal is a community that learns from real experience and improves together.','#tools','Explore shared tools']
+  ];
+  const buttons=[...loop.querySelectorAll('[data-loop-stage]')];
+  buttons.forEach(button=>button.addEventListener('click',()=>{
+    const stage=stages[Number(button.dataset.loopStage)];
+    if(!stage)return;
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    loop.querySelector('[data-loop-label]').textContent=stage[0];
+    loop.querySelector('[data-loop-title]').textContent=stage[1];
+    loop.querySelector('[data-loop-copy]').textContent=stage[2];
+    const link=loop.querySelector('[data-loop-link]');
+    link.href=stage[3];link.textContent=stage[4]+' ↗';
+  }));
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  if(!motion.matches){
+    const progress=document.createElement('div');progress.className='v22-progress';progress.setAttribute('aria-hidden','true');document.body.append(progress);
+    let queued=false;
+    const update=()=>{queued=false;const max=document.documentElement.scrollHeight-innerHeight;progress.style.transform='scaleX('+Math.max(0,Math.min(1,max>0?scrollY/max:0))+')'};
+    addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(update)}},{passive:true});update();
+    if('IntersectionObserver' in window){
+      const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('v22-enter');observer.unobserve(entry.target)}}),{threshold:.12});
+      document.querySelectorAll('#impact .v2-card,#tracks .v2-card,#products article,.v22-community,.v21-services .v2-card').forEach(el=>observer.observe(el));
+    }
+  }
+})();

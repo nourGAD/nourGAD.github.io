@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 import os
 BASE=os.environ.get('PORTFOLIO_TEST_URL','http://127.0.0.1:8765')
 with sync_playwright() as pw:
-    browser=pw.chromium.launch()
+    browser=pw.chromium.launch(executable_path=os.environ.get('PORTFOLIO_CHROMIUM') or None)
     for width in (375,768,1440):
         page=browser.new_page(viewport={'width':width,'height':900},color_scheme='light')
         errors=[]
@@ -25,6 +25,14 @@ with sync_playwright() as pw:
         page.reload()
         assert page.locator('html').get_attribute('data-theme')=='dark'
         page.locator('[data-theme-toggle]').click()
+        assert 'intelligent automation' in page.locator('h1').inner_text()
+        assert page.locator('.v22-portrait img').evaluate('img => img.complete && img.naturalWidth > 0')
+        assert page.locator('[data-loop-stage]').count()==4
+        for i, phrase in [(1,'repeated work'),(2,'transferable'),(3,'shared knowledge'),(0,'reality on site')]:
+            page.locator(f'[data-loop-stage="{i}"]').click()
+            assert page.locator(f'[data-loop-stage="{i}"]').get_attribute('aria-pressed')=='true'
+            assert phrase in page.locator('[data-loop-title]').inner_text()
+        assert page.locator('[data-loop-link]').get_attribute('href')=='#experience'
         # The public portfolio is English-only; legacy URLs continue to English.
         assert page.locator('a[hreflang="ar"]').count()==0
         assert page.locator('footer').get_by_text('view source',exact=True).count()==0
@@ -50,6 +58,11 @@ with sync_playwright() as pw:
         assert 'source repository' in page.locator('.v2-arch output').first.inner_text()
         assert not errors,errors
         page.close()
+    page=browser.new_page(viewport={'width':375,'height':900},reduced_motion='reduce')
+    page.goto(BASE+'/index.html')
+    assert page.locator('.v22-ring').first.evaluate("el => getComputedStyle(el).animationName")=='none'
+    assert page.locator('.v22-progress').count()==0
+    page.close()
     browser.close()
-print('PASS: 375/768/1440px pages, themes, navigation, English-only routing, services, country map, app gallery, app walkthrough and architecture controls.')
+print('PASS: 375/768/1440px pages, motion preferences, interactive field-to-future loop, portrait, themes, navigation, English-only routing, services, country map, app gallery, app walkthrough and architecture controls.')
 
