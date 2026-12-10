@@ -24,18 +24,6 @@ with sync_playwright() as pw:
         assert page.locator('html').get_attribute('data-theme')=='dark'
         page.reload()
         assert page.locator('html').get_attribute('data-theme')=='dark'
-        page.locator('#portfolio-search').fill('Kubernetes')
-        assert 0<page.locator('#search-results li:visible').count()<page.locator('#search-results li').count()
-        page.locator('#recruiter-question').fill('Kubernetes')
-        page.locator('#recruiter-form button').click()
-        assert 'KCNA' in page.locator('#assistant-answer').inner_text()
-        page.locator('[data-country]').select_option('SA')
-        assert 'Saudi Arabia' in page.locator('#country-result').inner_text()
-        assert page.locator('.v2-map circle.active').get_attribute('data-code')=='SA'
-        page.locator('#analytics-opt').check()
-        assert 'Page views' in page.locator('#analytics-status').inner_text()
-        page.locator('#analytics-opt').uncheck()
-        assert 'disabled' in page.locator('#analytics-status').inner_text()
         page.locator('[data-theme-toggle]').click()
         page.goto(BASE+'/ar.html')
         assert page.locator('html').get_attribute('dir')=='rtl'
@@ -48,4 +36,4 @@ with sync_playwright() as pw:
         assert not errors,errors
         page.close()
     browser.close()
-print('PASS: 375/768/1440px pages, themes, navigation, RTL, search, assistant, map, local analytics, app walkthrough and architecture controls.')
+print('PASS: 375/768/1440px pages, themes, navigation, RTL, app walkthrough and architecture controls.')

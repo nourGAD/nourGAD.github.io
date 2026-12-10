@@ -1,8 +1,8 @@
 /* Portfolio V2: additive design system — original content remains intact. */
 :root{color-scheme:light;--panel:#fff;--link:#17496b;--accent:#0f766e;--muted:#526174;--v2-bg:#f3f7fb;--v2-text:#142638;--v2-border:#d8e2ea}
 :root[data-theme=dark]{color-scheme:dark;--panel:#18283b;--link:#9bd8ff;--accent:#75e1ce;--muted:#b7c7d9;--v2-bg:#101c2b;--v2-text:#eff6ff;--v2-border:#32455b;--ink:#edf5fd;--ink-soft:#c0cddd;--slate-50:#101c2b;--slate-100:#1b2c40;--line:#32455b;--amber-ink:#ffd39a;--teal-ink:#85e6d2}
-body{background:var(--v2-bg);color:var(--v2-text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
-h1,h2,h3,h4{font-family:inherit}
+body{background:var(--v2-bg);color:var(--v2-text);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+h1,h2,h3,h4{font-family:"Space Grotesk","Inter",system-ui,sans-serif}
 a,button,input,select,textarea{touch-action:manipulation}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
