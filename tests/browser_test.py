@@ -37,8 +37,8 @@ with sync_playwright() as pw:
         assert page.locator('a[hreflang="ar"]').count()==0
         assert page.locator('footer').get_by_text('view source',exact=True).count()==0
         assert page.locator('#services').count()==0
-        assert page.locator('#products article').count()==5
-        assert page.locator('#products .v21-product-icon').count()==5
+        assert page.locator('#products').count()==0
+        assert page.locator('#software a[href="devops.html"]').count()==1
         assert page.locator('#coverage-map [data-country-code]').count()==12
         page.locator('[data-country-code="SA"]').click()
         assert page.locator('[data-map-code="SA"]').evaluate("el => el.classList.contains('active')")
