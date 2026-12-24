@@ -48,8 +48,7 @@ sync the accepted changes with that upstream before any future automated export.
   to a server or send on its own. The local recruiter assistant uses documented
   keyword-based facts and source links, not an LLM or remote model.
 - App repositories are private. Links are labeled accordingly. CV Match,
-  PDF Toolkit and Qetaatak link to their public Google Play listings; the
-  Sahtein closed-testing link requires eligibility.
+  Sahtein, PDF Toolkit and Qetaatak link to their public Google Play listings.
 - Certification issuer links are not individual credential verification. Add
   official public credential URLs or certificate identifiers when supplied.
 - Product media: Qetaatak images are supplied Play marketing screenshots,
